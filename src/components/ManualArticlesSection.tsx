@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Article } from "@/hooks/useArticles";
 import { timeAgo } from "@/lib/newsUtils";
+import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/integrations/supabase/client";
 
 interface ManualArticlesSectionProps {
   language: "AR" | "EN";
@@ -15,10 +16,10 @@ const ManualArticlesSection = ({ language }: ManualArticlesSectionProps) => {
     const fetchManual = async () => {
       try {
         const params = new URLSearchParams({ lang: language, limit: "20" });
-        const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/home-feed?${params.toString()}`, {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/home-feed?${params.toString()}`, {
           headers: {
-            apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
           },
           signal: AbortSignal.timeout(4500),
         });

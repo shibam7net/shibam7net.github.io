@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { decodeHtmlEntities } from "@/lib/newsUtils";
+import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/integrations/supabase/client";
 
 const STORAGE_KEY_PREFIX = "eram_breaking_headlines_";
 
@@ -27,10 +28,10 @@ const DEFAULT_SETTINGS: BreakingSettings = {
 async function fetchHomeHeadlines(language: "AR" | "EN") {
   try {
     const params = new URLSearchParams({ lang: language, limit: "10" });
-    const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/home-feed?${params.toString()}`, {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/home-feed?${params.toString()}`, {
       headers: {
-        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-        Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
       },
       signal: AbortSignal.timeout(4200),
     });

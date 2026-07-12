@@ -3,7 +3,9 @@
  * hotlink protection, CORS blocks, and missing Referer headers.
  */
 
-const PROXY_BASE = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/image-proxy`;
+import { SUPABASE_URL } from "@/integrations/supabase/client";
+
+const PROXY_BASE = `${SUPABASE_URL}/functions/v1/image-proxy`;
 
 /** Domains known to block direct hotlinking */
 const BLOCKED_DOMAINS = [

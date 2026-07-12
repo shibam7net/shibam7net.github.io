@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase, SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/integrations/supabase/client";
 import { getBlockedWords, removeBlockedWords } from "@/lib/blockedWords";
 
 export interface Article {
@@ -82,14 +82,14 @@ async function fetchEdgeDirect(language: string, category: string | undefined, l
   try {
     const params = new URLSearchParams({ lang: language, limit: String(limit) });
     if (category && category !== "الرئيسية" && category !== "Home") params.set("category", category);
-    const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/home-feed?${params.toString()}`;
+    const url = `${SUPABASE_URL}/functions/v1/home-feed?${params.toString()}`;
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 7000);
     const res = await fetch(url, {
       signal: ctrl.signal,
       headers: {
-        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-        Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
       },
     });
     clearTimeout(timer);

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase, SUPABASE_URL } from "@/integrations/supabase/client";
 import { Article, getCachedArticleById } from "@/hooks/useArticles";
 import { timeAgo, decodeHtmlEntities } from "@/lib/newsUtils";
 import { ArrowRight, ArrowLeft, Heart, Copy, Check, ExternalLink, Eye, Clock, Bookmark, Share2 } from "lucide-react";
@@ -197,7 +197,7 @@ const ArticlePage = () => {
 
   const isFav = favs.includes(article.id);
   // Crawler-friendly share URL — social bots get per-article OG previews; humans redirect.
-  const shareUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/article-share?id=${encodeURIComponent(article.id)}`;
+  const shareUrl = `${SUPABASE_URL}/functions/v1/article-share?id=${encodeURIComponent(article.id)}`;
   const title = decodeHtmlEntities(article.title);
   const shareText = `${title} - إيرام 24\n${shareUrl}`;
   const handleFav = () => { setFavs(toggleFavorite(article.id)); toast.success(isFav ? (isRTL ? "أزيل من المفضلة" : "Removed") : (isRTL ? "أُضيف للمفضلة" : "Saved")); };
